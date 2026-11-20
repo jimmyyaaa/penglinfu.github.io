@@ -6,7 +6,7 @@ import { links, publications, socialLinks, travelSections } from './site-data';
 type Photo = (typeof travelSections)[number]['photos'][number];
 const publication = publications[0];
 const contacts = [
-  { label: 'Email', href: 'mailto:jimmyyyaaaa@gmail.com' },
+  { label: 'Email', href: 'mailto:jimmyyaaaa@gmail.com' },
   ...['Google Scholar', 'GitHub', 'LinkedIn'].map(label => socialLinks.find(link => link.label === label)!),
 ];
 const monthYear = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -52,7 +52,7 @@ export default function App() {
       </section>}
       {page === 'gallery' && <section><div className="page-heading"><p className="eyebrow">BEYOND RESEARCH</p><h1>Travel gallery</h1><p>A few places along the way.</p></div>{travelSections.map(section => <section className="gallery-group" key={section.continent}><h2>{section.continent}</h2><div className="photo-grid">{section.photos.map(p => <figure key={p.image}><button onClick={() => setPhoto(p)} aria-label={`Enlarge ${photoTitle(p)} photo`}><img src={p.image} alt={photoTitle(p)} loading="lazy"/></button><figcaption><strong>{photoTitle(p)}</strong><span>{photoCaption(p)}</span></figcaption></figure>)}</div></section>)}</section>}
     </main>
-    <footer className="site-footer"><span>© {new Date().getFullYear()} Penglin Fu</span><a href="mailto:jimmyyyaaaa@gmail.com">Let’s connect ↗</a></footer>
+    <footer className="site-footer"><span>© {new Date().getFullYear()} Penglin Fu</span><a href="mailto:jimmyyaaaa@gmail.com">Let’s connect ↗</a></footer>
     {photo && <PhotoDialog photo={photo} onClose={() => setPhoto(null)} />}
 
   </div>;
