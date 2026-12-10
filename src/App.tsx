@@ -17,11 +17,11 @@ function photoCaption(photo: Photo) {
 function photoTitle(photo: Photo) {
   return photo.city === 'Tromso' ? 'Tromsø' : photo.city;
 }
-function Authors({ names, compact = false }: { names: string; compact?: boolean }) {
+function Authors({ names }: { names: string }) {
   const authors = names.split(', ');
-  return <p className="authors">{(compact ? authors.slice(0, 4) : authors).map((author, index) =>
+  return <p className="authors">{authors.map((author, index) =>
     <span key={author}>{index > 0 && ', '}{author.replace(/\*$/, '') === 'Penglin Fu' ? <strong>{author}</strong> : author}</span>
-  )}{compact && ', et al.'}</p>;
+  )}</p>;
 }
 const requestedPage = new URLSearchParams(window.location.search).get('page') ?? window.location.hash.slice(1);
 const page = requestedPage === 'research' || requestedPage === 'gallery' ? requestedPage : 'home';
@@ -47,7 +47,7 @@ export default function App() {
       </section>}
       {page !== 'gallery' && <section>{page === 'home' ? <div className="section-heading"><h2>Selected research</h2><a className="all-research" href="/?page=research">All research →</a></div> : <div className="page-heading"><p className="eyebrow">RESEARCH</p><h1>Publications</h1><p>Embodied AI, robotics, and human motion understanding.</p></div>}
         <article className="featured-project"><a className="project-media" href={publication.links[0].href} aria-label="Visit the SMASH project"><video src={publication.video} poster={publication.poster} autoPlay muted loop playsInline preload="metadata"/></a>
-          <div className="project-copy"><p className="eyebrow">HUMANOID ROBOTICS <span> / </span> {publication.venue}</p><h2 className="project-name">SMASH</h2><p className="project-title">{publication.title.replace(/^SMASH: /, '')}</p><p className="project-summary">Exploring whole-body humanoid skills through the challenge of visually guided table tennis.</p><Authors names={publication.authors} compact={page === 'home'} /><div className="project-links"><a href={publication.links[0].href}>Project page ↗</a><a href={publication.links[1].href}>Read paper ↗</a><a href={publication.links[2].href}>IEEE DOI ↗</a></div></div>
+          <div className="project-copy"><p className="eyebrow">HUMANOID ROBOTICS <span> / </span> {publication.venue}</p><h2 className="project-name">SMASH</h2><p className="project-title">{publication.title.replace(/^SMASH: /, '')}</p><p className="project-summary">Exploring whole-body humanoid skills through the challenge of visually guided table tennis.</p><Authors names={publication.authors} /><div className="project-links"><a href={publication.links[0].href}>Project page ↗</a><a href={publication.links[1].href}>Read paper ↗</a><a href={publication.links[2].href}>IEEE DOI ↗</a></div></div>
         </article>
         <article className="featured-project research-publication">
           <figure className="project-media anchor-media">
