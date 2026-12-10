@@ -8,16 +8,30 @@ export const publications = [
       'SMASH: Mastering Scalable Whole-Body Skills for Humanoid Ping-Pong with Egocentric Vision',
     authors:
       'Junli Ren*, Yinghui Li*, Kai Zhang*, Penglin Fu*, Haoran Jiang, Yixuan Pan, Guangjun Zeng, Tao Huang, Weizhong Guo, Peng Lu, Tianyu Li, Jingbo Wang, Li Chen, Hongyang Li, Ping Luo',
-    venue: 'arXiv, 2026',
+    venue: 'IEEE Transactions on Robotics, 42:4381–4399, 2026',
     video: '/projects/smash/smash-preview-full.mp4',
     poster: '/projects/smash/poster.jpg',
     mediaAlt: 'SMASH humanoid ping-pong robot demonstration',
     links: [
       { label: 'webpage', href: 'https://mmlab.hk/Smash/' },
       { label: 'arXiv', href: 'https://arxiv.org/abs/2604.01158' },
+      { label: 'IEEE DOI', href: 'https://doi.org/10.1109/TRO.2026.3734282' },
     ],
   },
 ];
+
+
+export const anchor1 = {
+  title: 'Precise and Stable Humanoid Control for Whole-Body Manipulation',
+  authors:
+    'Caojun Wang, Checheng Yu, Gangcheng Jiang, Guangjun Zeng, Haoran Jiang, Hongyang Li, Huibin Yan, Huijie Wang, Jialong Zeng, Jin Yang, Kai Cheng, Li Chen, Liang Chen, Lirui Zhao, Modi Shi, Penglin Fu, Shijia Peng, Tianyu Li, Wencong Zhang, Xuechong Lv, Yixuan Pan, Yong Zhang, Yu Qiao, Yu Zhang, Ziyan Li',
+  venue: 'arXiv preprint, 2026',
+  summary: 'A whole-body controller that uses sparse motion commands and tracking feedback for precise, stable humanoid manipulation.',
+  links: [
+    { label: 'Project page', href: 'https://www.archon.tech/research/anchor1' },
+    { label: 'arXiv', href: 'https://arxiv.org/abs/2611.00193' },
+  ],
+};
 
 export const travelSections = [
   {

@@ -154,6 +154,12 @@
   align-items: center;
 }
 
+.research-publication {
+  margin-top: 42px;
+  padding-top: 28px;
+  border-top: 1px solid #dce5dc;
+}
+
 .project-media {
   display: block;
   border-radius: 6px;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './site.css';
 
-import { links, publications, socialLinks, travelSections } from './site-data';
+import { anchor1, links, publications, socialLinks, travelSections } from './site-data';
 
 type Photo = (typeof travelSections)[number]['photos'][number];
 const publication = publications[0];
@@ -17,10 +17,10 @@ function photoCaption(photo: Photo) {
 function photoTitle(photo: Photo) {
   return photo.city === 'Tromso' ? 'Tromsø' : photo.city;
 }
-function Authors({ compact }: { compact: boolean }) {
-  const authors = publication.authors.split(', ');
+function Authors({ names, compact = false }: { names: string; compact?: boolean }) {
+  const authors = names.split(', ');
   return <p className="authors">{(compact ? authors.slice(0, 4) : authors).map((author, index) =>
-    <span key={author}>{index > 0 && ', '}{author === 'Penglin Fu*' ? <strong>{author}</strong> : author}</span>
+    <span key={author}>{index > 0 && ', '}{author.replace(/\*$/, '') === 'Penglin Fu' ? <strong>{author}</strong> : author}</span>
   )}{compact && ', et al.'}</p>;
 }
 const requestedPage = new URLSearchParams(window.location.search).get('page') ?? window.location.hash.slice(1);
@@ -47,8 +47,17 @@ export default function App() {
       </section>}
       {page !== 'gallery' && <section>{page === 'home' ? <div className="section-heading"><h2>Selected research</h2><a className="all-research" href="/?page=research">All research →</a></div> : <div className="page-heading"><p className="eyebrow">RESEARCH</p><h1>Publications</h1><p>Embodied AI, robotics, and human motion understanding.</p></div>}
         <article className="featured-project"><a className="project-media" href={publication.links[0].href} aria-label="Visit the SMASH project"><video src={publication.video} poster={publication.poster} autoPlay muted loop playsInline preload="metadata"/></a>
-          <div className="project-copy"><p className="eyebrow">HUMANOID ROBOTICS <span> / </span> ARXIV 2026</p><h2 className="project-name">SMASH</h2><p className="project-title">{publication.title.replace(/^SMASH: /, '')}</p><p className="project-summary">Exploring whole-body humanoid skills through the challenge of visually guided table tennis.</p><Authors compact={page === 'home'} /><div className="project-links"><a href={publication.links[0].href}>Project page ↗</a><a href={publication.links[1].href}>Read paper ↗</a></div></div>
+          <div className="project-copy"><p className="eyebrow">HUMANOID ROBOTICS <span> / </span> {publication.venue}</p><h2 className="project-name">SMASH</h2><p className="project-title">{publication.title.replace(/^SMASH: /, '')}</p><p className="project-summary">Exploring whole-body humanoid skills through the challenge of visually guided table tennis.</p><Authors names={publication.authors} compact={page === 'home'} /><div className="project-links"><a href={publication.links[0].href}>Project page ↗</a><a href={publication.links[1].href}>Read paper ↗</a><a href={publication.links[2].href}>IEEE DOI ↗</a></div></div>
         </article>
+        {page === 'research' && <article className="project-copy research-publication">
+          <p className="eyebrow">HUMANOID ROBOTICS <span> / </span> {anchor1.venue}</p>
+          <h2 className="project-name">Anchor 1</h2>
+          <p className="project-title">{anchor1.title}</p>
+          <p className="project-summary">{anchor1.summary}</p>
+          <p className="authors">Archon Robotics</p>
+          <Authors names={anchor1.authors} />
+          <div className="project-links">{anchor1.links.map(({ label, href }) => <a key={href} href={href}>{label} ↗</a>)}</div>
+        </article>}
       </section>}
       {page === 'gallery' && <section><div className="page-heading"><p className="eyebrow">BEYOND RESEARCH</p><h1>Travel gallery</h1><p>A few places along the way.</p></div>{travelSections.map(section => <section className="gallery-group" key={section.continent}><h2>{section.continent}</h2><div className="photo-grid">{section.photos.map(p => <figure key={p.image}><button onClick={() => setPhoto(p)} aria-label={`Enlarge ${photoTitle(p)} photo`}><img src={p.image} alt={photoTitle(p)} loading="lazy"/></button><figcaption><strong>{photoTitle(p)}</strong><span>{photoCaption(p)}</span></figcaption></figure>)}</div></section>)}</section>}
     </main>
