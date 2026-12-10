@@ -49,14 +49,17 @@ export default function App() {
         <article className="featured-project"><a className="project-media" href={publication.links[0].href} aria-label="Visit the SMASH project"><video src={publication.video} poster={publication.poster} autoPlay muted loop playsInline preload="metadata"/></a>
           <div className="project-copy"><p className="eyebrow">HUMANOID ROBOTICS <span> / </span> {publication.venue}</p><h2 className="project-name">SMASH</h2><p className="project-title">{publication.title.replace(/^SMASH: /, '')}</p><p className="project-summary">Exploring whole-body humanoid skills through the challenge of visually guided table tennis.</p><Authors names={publication.authors} compact={page === 'home'} /><div className="project-links"><a href={publication.links[0].href}>Project page ↗</a><a href={publication.links[1].href}>Read paper ↗</a><a href={publication.links[2].href}>IEEE DOI ↗</a></div></div>
         </article>
-        {page === 'research' && <article className="project-copy research-publication">
-          <p className="eyebrow">HUMANOID ROBOTICS <span> / </span> {anchor1.venue}</p>
+        {page === 'research' && <article className="featured-project research-publication">
+          <figure className="project-media anchor-media">
+            <video src={anchor1.video} poster={anchor1.poster} aria-label="Anchor 1 real-world demonstrations by Archon Robotics" controls muted playsInline preload="none" />
+          </figure>
+          <div className="project-copy"><p className="eyebrow">HUMANOID ROBOTICS <span> / </span> {anchor1.venue}</p>
           <h2 className="project-name">Anchor 1</h2>
           <p className="project-title">{anchor1.title}</p>
           <p className="project-summary">{anchor1.summary}</p>
           <p className="authors">Archon Robotics</p>
           <Authors names={anchor1.authors} />
-          <div className="project-links">{anchor1.links.map(({ label, href }) => <a key={href} href={href}>{label} ↗</a>)}</div>
+          <div className="project-links">{anchor1.links.map(({ label, href }) => <a key={href} href={href}>{label} ↗</a>)}</div></div>
         </article>}
       </section>}
       {page === 'gallery' && <section><div className="page-heading"><p className="eyebrow">BEYOND RESEARCH</p><h1>Travel gallery</h1><p>A few places along the way.</p></div>{travelSections.map(section => <section className="gallery-group" key={section.continent}><h2>{section.continent}</h2><div className="photo-grid">{section.photos.map(p => <figure key={p.image}><button onClick={() => setPhoto(p)} aria-label={`Enlarge ${photoTitle(p)} photo`}><img src={p.image} alt={photoTitle(p)} loading="lazy"/></button><figcaption><strong>{photoTitle(p)}</strong><span>{photoCaption(p)}</span></figcaption></figure>)}</div></section>)}</section>}

@@ -26,6 +26,8 @@ export const anchor1 = {
   authors:
     'Caojun Wang, Checheng Yu, Gangcheng Jiang, Guangjun Zeng, Haoran Jiang, Hongyang Li, Huibin Yan, Huijie Wang, Jialong Zeng, Jin Yang, Kai Cheng, Li Chen, Liang Chen, Lirui Zhao, Modi Shi, Penglin Fu, Shijia Peng, Tianyu Li, Wencong Zhang, Xuechong Lv, Yixuan Pan, Yong Zhang, Yu Qiao, Yu Zhang, Ziyan Li',
   venue: 'arXiv preprint, 2026',
+  video: '/projects/anchor1/anchor1-preview.mp4',
+  poster: '/projects/anchor1/anchor1-poster.jpg',
   summary: 'A whole-body controller that uses sparse motion commands and tracking feedback for precise, stable humanoid manipulation.',
   links: [
     { label: 'Project page', href: 'https://www.archon.tech/research/anchor1' },
