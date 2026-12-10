@@ -169,8 +169,8 @@
 
 .project-media video {
   width: 100%;
-  aspect-ratio: 16/10;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   display: block;
 }
 
@@ -179,8 +179,6 @@
 }
 
 .anchor-media video {
-  aspect-ratio: 16/9;
-  object-fit: contain;
   background: #111;
 }
 
