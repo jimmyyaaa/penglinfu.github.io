@@ -51,7 +51,7 @@ export default function App() {
         </article>
         {page === 'research' && <article className="featured-project research-publication">
           <figure className="project-media anchor-media">
-            <video src={anchor1.video} poster={anchor1.poster} aria-label="Anchor 1 real-world demonstrations by Archon Robotics" controls muted playsInline preload="none" />
+            <video src={anchor1.video} poster={anchor1.poster} aria-label="Anchor 1 real-world demonstrations by Archon Robotics" controls autoPlay muted loop playsInline preload="metadata" />
           </figure>
           <div className="project-copy"><p className="eyebrow">HUMANOID ROBOTICS <span> / </span> {anchor1.venue}</p>
           <h2 className="project-name">Anchor 1</h2>
